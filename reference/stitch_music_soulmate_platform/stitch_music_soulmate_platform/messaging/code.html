@@ -1,0 +1,254 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Messaging — Auralis</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B64CFF',
+        'on-primary': '#0B0B0F',
+        'primary-container': '#4D007A',
+        'on-primary-container': '#F3DAFF',
+        'secondary': '#FF4F91',
+        'on-secondary': '#0B0B0F',
+        'secondary-container': '#65002F',
+        'on-secondary-container': '#FFD9E1',
+        'surface': '#0B0B0F',
+        'surface-container-low': '#15151D',
+        'surface-container': '#1B1A24',
+        'surface-container-high': '#232230',
+        'on-surface': '#F4F0FA',
+        'on-surface-variant': '#9693A2',
+        'outline': '#46464F',
+        'outline-variant': '#292735',
+        'success': '#34D399',
+        'on-success': '#062E22',
+        'warning': '#FDBA4C',
+        'on-warning': '#281800',
+        'error': '#FF5449',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Manrope"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.04em', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.04em', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.04em', fontWeight: '800' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.03em', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.03em', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0em', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row pb-24" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-60 lg:shrink-0 bg-surface-container-low border-r border-outline-variant min-h-[1024px] sticky top-0 self-start" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-gutter-lg flex items-center gap-gutter-sm border-b border-outline-variant">
+        <div class="w-9 h-9 rounded-md bg-on-surface p-1 flex items-center justify-center shrink-0 overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAVnV9rwLgi70TMNQLoWTcgYgZ7iYmK--jkRgqSfzdOhFr6FADgqyGWy7hIxVDL_wooZ5xAVb2EZyYxrOQF4H4OjGvd4p52cUaEd2UZLFSRgdFdQqln_gdelP7FxNY_lQvjOCdv6rXrAqVetq7q8oE9byh_fbL8937HqPG1N1bs_SSIthT4AsNEO8gPbAoCVCds-ngQu4Yf-YjBkyFLiqw1wOvCax83mAKCbK7kWpa8mfNajzq_tri0GqY" alt="Auralis logo" class="w-full h-full object-contain">
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface tracking-tight">Auralis</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Sonic Social</span>
+        </div>
+      </div>
+      <nav aria-label="Primary navigation" class="flex-1 p-gutter-md flex flex-col gap-gutter-xs">
+        <a href="../home-dashboard/HomeDashboard.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change"><span class="material-symbols-outlined text-title-lg">home</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Home</span></a>
+        <a href="../social-music-feed/SocialMusicFeed.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change"><span class="material-symbols-outlined text-title-lg">auto_awesome</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Discover</span></a>
+        <a href="../soulmate-discovery/SoulmateDiscovery.html" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change"><span class="flex items-center gap-gutter-md"><span class="material-symbols-outlined text-title-lg">diversity_1</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Soulmates</span></span><span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container">12</span></a>
+        <a href="../music-explorer/MusicExplorer.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change"><span class="material-symbols-outlined text-title-lg">explore</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Explore Music</span></a>
+        <a href="../stories/Stories.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change"><span class="material-symbols-outlined text-title-lg">amp_stories</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Stories</span></a>
+        <a href="../messaging/Messaging.html" aria-current="page" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded bg-surface-container-high text-on-surface border border-outline-variant"><span class="flex items-center gap-gutter-md"><span class="material-symbols-outlined text-primary text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;">chat_bubble</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Messages</span></span><span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container">3</span></a>
+        <div class="my-gutter-sm border-t border-outline-variant"></div>
+        <a href="../music-library/MusicLibrary.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change"><span class="material-symbols-outlined text-title-lg">library_music</span><span data-design-text-token="label-lg" class="font-label text-label-lg">My Library</span></a>
+        <a href="../notifications/Notifications.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change"><span class="material-symbols-outlined text-title-lg">notifications</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Notifications</span></a>
+        <a href="../user-profile/UserProfile.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change"><span class="material-symbols-outlined text-title-lg">person</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Profile</span></a>
+        <a href="../settings/Settings.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change"><span class="material-symbols-outlined text-title-lg">settings</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span></a>
+      </nav>
+    </aside>
+
+    <!-- MESSAGING SPLIT VIEW -->
+    <main class="flex-1 min-w-0 grid grid-cols-1 md:grid-cols-12">
+      <!-- Conversation List -->
+      <section aria-label="Conversations" class="md:col-span-4 border-r border-outline-variant bg-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Messages</h1>
+        <form role="search" onsubmit="event.preventDefault();" class="flex items-center bg-surface-container border border-outline-variant rounded-full px-gutter-md py-gutter-xs">
+          <span class="material-symbols-outlined text-on-surface-variant mr-gutter-sm">search</span>
+          <input type="search" placeholder="Search conversations..." class="w-full bg-transparent border-0 p-0 text-body-sm text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+        </form>
+        <div class="flex flex-col gap-gutter-xs">
+          <button type="button" class="flex items-center gap-gutter-sm p-gutter-sm rounded-md bg-surface-container-high border border-outline-variant text-left">
+            <div class="relative shrink-0"><img src="https://lh3.googleusercontent.com/aida/ALJJyrCEq2u84pmcG5DHtkESP2k8-MwoUs-Buz_FWqCpp9s_In0TvgGMicM4E0BQXAmW0Kl5Jkgm0pDiTsgroqGC4bHtRlKN36LaWyVM58xdp4WwFxsoSn7SNmQFkMCPDJg-ixsfBwwQgW5QAF83IYHolPv0ug6jcNM6UKuGzD6AbUFbwboPB1__45ljcMCi1qsvtLI4u0BKmqT8RTv_SFgrYgPzO9Akc6z-aNNR0hl9kiG5_6ZYVRg" alt="Maya Lin" class="w-11 h-11 rounded-full object-cover"><span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-success border-2 border-surface-container-high"></span></div>
+            <div class="min-w-0 flex-1">
+              <div class="flex justify-between"><span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Maya Lin</span><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">2m</span></div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">Did you hear the new Velvet Echoes track?</p>
+            </div>
+          </button>
+          <button type="button" class="flex items-center gap-gutter-sm p-gutter-sm rounded-md hover:bg-surface-container text-left">
+            <div class="relative shrink-0"><img src="https://lh3.googleusercontent.com/aida/ALJJyrCVQ3j4Py9zDhDLaMxYP72NOe2DS-6NAe_JvHKFM7v9eJq0GBk76uFMOMucIrHbJHqL2GRKLNDAqm8UAh0_ckjOv0IJAj7jOjDKspxMhF8T4qiVFzbRHVo5iKlcG7i-7kR_z-NMO_JZHAgbxfC1TLo69v7_5qjGTGuFeKG9GluCStwG1YSBATVFyB6lT2n1e4cifB2zCQO82FipvQF8elk4BsSozM61miQ2EpNwW_Sp_Ww2ksiB5w" alt="Julian Vance" class="w-11 h-11 rounded-full object-cover"><span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-success border-2 border-surface-container-low"></span></div>
+            <div class="min-w-0 flex-1">
+              <div class="flex justify-between"><span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Julian Vance</span><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">1h</span></div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">Shared a playlist: Analog Sunset</p>
+            </div>
+            <span class="w-2.5 h-2.5 rounded-full bg-secondary shrink-0"></span>
+          </button>
+          <button type="button" class="flex items-center gap-gutter-sm p-gutter-sm rounded-md hover:bg-surface-container text-left">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB_a_cK3_Cvt3DKCbVpxCCTk9Mokf8N4APBkMjnS0xAA6Yd2pfergxPPLkoBcHsUsqbbnpfaNCci8VzUIhz3HAMqWA_6FwVTAtORhCJSdH_PwFDYfzyzjmTAa26rt8QhzsXTtwhVInccgzbg_lcdTyiq1mRj9HjsLdLZ2ZwN0bpDLiIpKvhE5FuGniPdSKZc-D8tNfU2kFO15KsYcQ4Pj5_lst3YMKwtoscQuhzwqvbMvcQ5g" alt="Sora Takahashi" class="w-11 h-11 rounded-full object-cover shrink-0">
+            <div class="min-w-0 flex-1">
+              <div class="flex justify-between"><span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Sora Takahashi</span><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">1d</span></div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">See you at the Tokyo Pop listening party</p>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Chat Window -->
+      <section aria-label="Chat window" class="md:col-span-8 flex flex-col justify-between p-gutter-lg gap-gutter-md">
+        <header class="flex items-center justify-between pb-gutter-md border-b border-outline-variant">
+          <div class="flex items-center gap-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCEq2u84pmcG5DHtkESP2k8-MwoUs-Buz_FWqCpp9s_In0TvgGMicM4E0BQXAmW0Kl5Jkgm0pDiTsgroqGC4bHtRlKN36LaWyVM58xdp4WwFxsoSn7SNmQFkMCPDJg-ixsfBwwQgW5QAF83IYHolPv0ug6jcNM6UKuGzD6AbUFbwboPB1__45ljcMCi1qsvtLI4u0BKmqT8RTv_SFgrYgPzO9Akc6z-aNNR0hl9kiG5_6ZYVRg" alt="Maya Lin" class="w-10 h-10 rounded-full object-cover">
+            <div>
+              <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Maya Lin</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-success">Online · 94% Music Compatibility</p>
+            </div>
+          </div>
+          <a href="../user-profile/UserProfile.html" data-design-text-token="label-md" class="font-label text-label-md px-gutter-md py-gutter-xs rounded bg-surface-container border border-outline-variant text-on-surface">View Profile</a>
+        </header>
+
+        <div id="chat-messages" class="flex-1 flex flex-col gap-gutter-md py-gutter-md">
+          <div class="self-start max-w-md bg-surface-container border border-outline-variant rounded-lg p-gutter-md">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Just saw we have a 94% compatibility score! Have you listened to Lunar Drift yet?</p>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant mt-gutter-xs block">10:14 PM</span>
+          </div>
+
+          <!-- Shared Music Card -->
+          <div class="self-start max-w-sm bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCxVmXZi57EXS03pRwxzH_-4fPidXgjHD_TiizrigdFJrUXhM2VU-xHDlfWklAwhSrq5QyF3k6p1K9RSbGTFeotVmv8h124zM86lLJWv4jwiA_Vws8THbbloJD6XbyRKUgjLUgM-j38UkgYDWGAP_58Mnj7QIeEFu0scfKV1XpyozP_hlJ4zhdtHyTOXJvyr25_QSKoSsdrNeFVxnEywG7o2cU2L4hDFtn6tR6_oioyqrc80STfKXZg" alt="Lunar Drift" class="w-14 h-14 rounded-sm object-cover shrink-0">
+            <div class="min-w-0 flex-1">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Lunar Drift</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">Velvet Echoes · 3:42</p>
+            </div>
+            <button type="button" aria-label="Play shared track" class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span></button>
+          </div>
+
+          <div class="self-end max-w-md bg-primary-container text-on-primary-container rounded-lg p-gutter-md">
+            <p data-design-text-token="body-md" class="font-body text-body-md">Yes! Literally playing it right now. That bassline at 1:42 is unreal.</p>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm opacity-80 mt-gutter-xs block">10:16 PM</span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant italic">Maya is typing...</p>
+        </div>
+
+        <form onsubmit="sendMsg(event)" class="flex items-center gap-gutter-sm pt-gutter-md border-t border-outline-variant">
+          <button type="button" aria-label="Share song" class="p-gutter-sm rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined">music_note</span></button>
+          <input id="chat-input" type="text" placeholder="Message Maya Lin..." class="flex-1 bg-surface-container border border-outline-variant rounded-full px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-primary focus:ring-0">
+          <button type="submit" class="px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary"><span data-design-text-token="label-md" class="font-label text-label-md">Send</span></button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- BOTTOM PLAYER -->
+  <footer class="fixed bottom-0 inset-x-0 z-40 bg-surface-container-low border-t border-outline-variant px-gutter-lg py-gutter-sm">
+    <div class="max-w-screen-2xl mx-auto flex items-center justify-between gap-gutter-lg">
+      <div class="flex items-center gap-gutter-md w-64 min-w-0">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCxVmXZi57EXS03pRwxzH_-4fPidXgjHD_TiizrigdFJrUXhM2VU-xHDlfWklAwhSrq5QyF3k6p1K9RSbGTFeotVmv8h124zM86lLJWv4jwiA_Vws8THbbloJD6XbyRKUgjLUgM-j38UkgYDWGAP_58Mnj7QIeEFu0scfKV1XpyozP_hlJ4zhdtHyTOXJvyr25_QSKoSsdrNeFVxnEywG7o2cU2L4hDFtn6tR6_oioyqrc80STfKXZg" alt="Lunar Drift" class="w-12 h-12 rounded-sm object-cover shrink-0">
+        <div class="min-w-0"><p data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Lunar Drift</p><p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">Velvet Echoes</p></div>
+      </div>
+      <div class="flex-1 max-w-xl flex flex-col items-center gap-gutter-xs">
+        <div class="flex items-center gap-gutter-md">
+          <button type="button" aria-label="Previous" class="text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-headline-md">skip_previous</span></button>
+          <button type="button" aria-label="Play" class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span></button>
+          <button type="button" aria-label="Next" class="text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-headline-md">skip_next</span></button>
+        </div>
+        <div class="w-full flex items-center gap-gutter-sm">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-on-surface-variant w-10 text-right">1:14</span>
+          <input type="range" min="0" max="222" value="74" aria-label="Progress" class="w-full h-1 bg-surface-container-high rounded-full accent-primary">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-on-surface-variant w-10">3:42</span>
+        </div>
+      </div>
+      <div class="hidden md:flex items-center justify-end gap-gutter-md w-64">
+        <span class="material-symbols-outlined text-title-md text-on-surface-variant">volume_up</span>
+        <input type="range" min="0" max="100" value="78" aria-label="Volume" class="w-28 h-1 bg-surface-container-high rounded-full accent-primary">
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function sendMsg(e) {
+      e.preventDefault();
+      const input = document.getElementById('chat-input');
+      if (!input.value.trim()) return;
+      const div = document.createElement('div');
+      div.className = 'self-end max-w-md bg-primary-container text-on-primary-container rounded-lg p-gutter-md';
+      div.innerHTML = `<p class="font-body text-body-md">${input.value}</p><span class="font-mono text-mono-sm opacity-80 mt-gutter-xs block">Just now</span>`;
+      document.getElementById('chat-messages').appendChild(div);
+      input.value = '';
+    }
+  </script>
+
+
+</body></html>

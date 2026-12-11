@@ -1,0 +1,257 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Authentication &amp; Onboarding — Auralis</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B64CFF',
+        'on-primary': '#0B0B0F',
+        'primary-container': '#4D007A',
+        'on-primary-container': '#F3DAFF',
+        'secondary': '#FF4F91',
+        'on-secondary': '#0B0B0F',
+        'secondary-container': '#65002F',
+        'on-secondary-container': '#FFD9E1',
+        'surface': '#0B0B0F',
+        'surface-container-low': '#15151D',
+        'surface-container': '#1B1A24',
+        'surface-container-high': '#232230',
+        'on-surface': '#F4F0FA',
+        'on-surface-variant': '#9693A2',
+        'outline': '#46464F',
+        'outline-variant': '#292735',
+        'success': '#34D399',
+        'on-success': '#062E22',
+        'warning': '#FDBA4C',
+        'on-warning': '#281800',
+        'error': '#FF5449',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Manrope"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.04em', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.04em', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.04em', fontWeight: '800' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.03em', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.03em', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0em', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Editorial Artwork Panel -->
+    <section class="hidden lg:flex lg:col-span-5 relative overflow-hidden border-r border-outline-variant flex-col justify-between p-gutter-xl">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrApqjU8dbelBKW_14iw0wTWsIAiL-Kp_iWI_atgwp7AWOWyqwtl-L-2U2ltRD7mtMonI3yd_LR5l-siu3DVFwBjS17Rs635gckGn_xa_Yvc9JIvoDxWYgDMk1Z2QgHAMhT_x7L2aCucynG3VNDPDddM54E5Ur5ZQSuNL-Lhf6jtJ2W02Q6kST6o1j0Jw95EbYldvLHYcB1TnUi9j5Fvq-xcr2QMn0p6qliJlNYWH4jFRjMEbBw" alt="Auralis Studio" class="absolute inset-0 w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/80 to-surface/60"></div>
+
+      <div class="relative z-10 flex items-center gap-gutter-sm">
+        <div class="w-10 h-10 rounded-md bg-on-surface p-1 flex items-center justify-center shrink-0 overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAVnV9rwLgi70TMNQLoWTcgYgZ7iYmK--jkRgqSfzdOhFr6FADgqyGWy7hIxVDL_wooZ5xAVb2EZyYxrOQF4H4OjGvd4p52cUaEd2UZLFSRgdFdQqln_gdelP7FxNY_lQvjOCdv6rXrAqVetq7q8oE9byh_fbL8937HqPG1N1bs_SSIthT4AsNEO8gPbAoCVCds-ngQu4Yf-YjBkyFLiqw1wOvCax83mAKCbK7kWpa8mfNajzq_tri0GqY" alt="Auralis logo" class="w-full h-full object-contain">
+        </div>
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Auralis</span>
+      </div>
+
+      <div class="relative z-10 flex flex-col gap-gutter-md max-w-md">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-secondary uppercase tracking-wider">Taste-First Social Discovery</span>
+        <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface text-balance">Find people who hear the world like you do.</h1>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">Build your sonic profile, compare compatibility percentages, and share late-night playlists.</p>
+      </div>
+    </section>
+
+    <!-- Right Auth & Onboarding Panel -->
+    <main class="lg:col-span-7 flex flex-col justify-center items-center p-gutter-xl">
+      <div class="w-full max-w-xl flex flex-col gap-gutter-lg">
+
+        <!-- Flow Switcher (Login / Register / Onboarding / Verify) -->
+        <div class="flex flex-wrap gap-gutter-xs bg-surface-container-low border border-outline-variant rounded-lg p-gutter-xs">
+          <button type="button" onclick="showPanel(&#39;login&#39;, this)" class="auth-tab flex-1 px-gutter-md py-gutter-xs rounded bg-primary text-on-primary"><span data-design-text-token="label-md" class="font-label text-label-md">Sign In</span></button>
+          <button type="button" onclick="showPanel(&#39;register&#39;, this)" class="auth-tab flex-1 px-gutter-md py-gutter-xs rounded text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Create Account</span></button>
+          <button type="button" onclick="showPanel(&#39;onboarding&#39;, this)" class="auth-tab flex-1 px-gutter-md py-gutter-xs rounded text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Taste Onboarding</span></button>
+          <button type="button" onclick="showPanel(&#39;forgot&#39;, this)" class="auth-tab flex-1 px-gutter-md py-gutter-xs rounded text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Reset</span></button>
+        </div>
+
+        <!-- PANEL 1: LOGIN -->
+        <section id="panel-login" class="auth-panel bg-surface-container border border-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-lg">
+          <div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Welcome back</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Sign in to check your new soulmate matches.</p>
+          </div>
+          <form onsubmit="event.preventDefault(); window.location.href=&#39;../home-dashboard/HomeDashboard.html&#39;;" class="flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="login-email" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Email</label>
+              <input id="login-email" type="email" value="elena@auralis.app" class="bg-surface-container-low border border-outline-variant rounded px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-primary focus:ring-0">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="login-pass" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Password</label>
+              <input id="login-pass" type="password" value="••••••••••••" class="bg-surface-container-low border border-outline-variant rounded px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-primary focus:ring-0">
+            </div>
+            <button type="submit" class="w-full py-gutter-sm rounded bg-primary text-on-primary hover:opacity-90 mt-gutter-xs"><span data-design-text-token="label-lg" class="font-label text-label-lg">Sign In to Auralis</span></button>
+          </form>
+        </section>
+
+        <!-- PANEL 2: REGISTER + VERIFY -->
+        <section id="panel-register" class="auth-panel hidden bg-surface-container border border-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-lg">
+          <div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Create your account</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Step 1 of 2 · Verify your email to unlock taste matching.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <input type="text" placeholder="Display name" class="bg-surface-container-low border border-outline-variant rounded px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-primary focus:ring-0">
+            <input type="text" placeholder="@username" class="bg-surface-container-low border border-outline-variant rounded px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-primary focus:ring-0">
+          </div>
+          <input type="email" placeholder="Email address" class="bg-surface-container-low border border-outline-variant rounded px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-primary focus:ring-0">
+          <div class="p-gutter-md rounded-md bg-primary-container/30 border border-outline-variant flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-on-primary-container">mark_email_unread</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Verification link will be sent to your inbox upon registration.</p>
+          </div>
+          <button type="button" onclick="showPanel(&#39;onboarding&#39;, document.querySelectorAll(&#39;.auth-tab&#39;)[2])" class="w-full py-gutter-sm rounded bg-primary text-on-primary"><span data-design-text-token="label-lg" class="font-label text-label-lg">Continue to Taste Onboarding</span></button>
+        </section>
+
+        <!-- PANEL 3: TASTE ONBOARDING -->
+        <section id="panel-onboarding" class="auth-panel hidden bg-surface-container border border-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Tune Your Sonic DNA</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Pick your favourite genres, artists, and discovery visibility.</p>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container">Step 2/4</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Favourite Genres</span>
+            <div class="flex flex-wrap gap-gutter-sm">
+              <button type="button" onclick="toggleChip(this)" class="px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary"><span data-design-text-token="label-md" class="font-label text-label-md">Indie Rock</span></button>
+              <button type="button" onclick="toggleChip(this)" class="px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary"><span data-design-text-token="label-md" class="font-label text-label-md">Neo-Soul</span></button>
+              <button type="button" onclick="toggleChip(this)" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Shoegaze</span></button>
+              <button type="button" onclick="toggleChip(this)" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">City Pop</span></button>
+              <button type="button" onclick="toggleChip(this)" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Electronic</span></button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Favourite Artists</span>
+            <div class="flex flex-wrap gap-gutter-sm">
+              <button type="button" onclick="toggleChip(this)" class="px-gutter-md py-gutter-xs rounded-full bg-secondary text-on-secondary"><span data-design-text-token="label-md" class="font-label text-label-md">Arctic Monkeys</span></button>
+              <button type="button" onclick="toggleChip(this)" class="px-gutter-md py-gutter-xs rounded-full bg-secondary text-on-secondary"><span data-design-text-token="label-md" class="font-label text-label-md">Tame Impala</span></button>
+              <button type="button" onclick="toggleChip(this)" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Beach House</span></button>
+              <button type="button" onclick="toggleChip(this)" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Kali Uchis</span></button>
+            </div>
+          </div>
+
+          <label class="flex items-center justify-between p-gutter-md rounded-md bg-surface-container-low border border-outline-variant cursor-pointer">
+            <div>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Discovery Visibility</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Allow compatible soulmates to discover your profile</p>
+            </div>
+            <input type="checkbox" checked class="rounded text-primary bg-surface-container border-outline-variant focus:ring-primary">
+          </label>
+
+          <a href="../soulmate-discovery/SoulmateDiscovery.html" class="w-full py-gutter-sm rounded bg-primary text-on-primary text-center"><span data-design-text-token="label-lg" class="font-label text-label-lg">Complete Profile &amp; Find Soulmates</span></a>
+        </section>
+
+        <!-- PANEL 4: FORGOT PASSWORD -->
+        <section id="panel-forgot" class="auth-panel hidden bg-surface-container border border-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-lg">
+          <div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Reset password</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Enter your email and we will send a recovery link.</p>
+          </div>
+          <input type="email" placeholder="you@domain.com" class="bg-surface-container-low border border-outline-variant rounded px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-primary focus:ring-0">
+          <button type="button" onclick="this.querySelector(&#39;span&#39;).textContent = &#39;Reset Link Sent&#39;" class="w-full py-gutter-sm rounded bg-primary text-on-primary"><span data-design-text-token="label-lg" class="font-label text-label-lg">Send Recovery Link</span></button>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function showPanel(id, btn) {
+      document.querySelectorAll('.auth-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('panel-' + id).classList.remove('hidden');
+      document.querySelectorAll('.auth-tab').forEach(t => {
+        t.classList.remove('bg-primary', 'text-on-primary');
+        t.classList.add('text-on-surface-variant');
+      });
+      if (btn) {
+        btn.classList.add('bg-primary', 'text-on-primary');
+        btn.classList.remove('text-on-surface-variant');
+      }
+    }
+    function toggleChip(btn) {
+      const active = btn.classList.contains('bg-primary') || btn.classList.contains('bg-secondary');
+      if (active) {
+        btn.classList.remove('bg-primary', 'text-on-primary', 'bg-secondary', 'text-on-secondary');
+        btn.classList.add('bg-surface-container-low', 'border', 'border-outline-variant', 'text-on-surface-variant');
+      } else {
+        btn.classList.add('bg-primary', 'text-on-primary');
+        btn.classList.remove('bg-surface-container-low', 'border', 'border-outline-variant', 'text-on-surface-variant');
+      }
+    }
+  </script>
+
+
+</body></html>

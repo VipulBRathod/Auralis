@@ -1,0 +1,320 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Music Explorer — Auralis</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B64CFF',
+        'on-primary': '#0B0B0F',
+        'primary-container': '#4D007A',
+        'on-primary-container': '#F3DAFF',
+        'secondary': '#FF4F91',
+        'on-secondary': '#0B0B0F',
+        'secondary-container': '#65002F',
+        'on-secondary-container': '#FFD9E1',
+        'surface': '#0B0B0F',
+        'surface-container-low': '#15151D',
+        'surface-container': '#1B1A24',
+        'surface-container-high': '#232230',
+        'on-surface': '#F4F0FA',
+        'on-surface-variant': '#9693A2',
+        'outline': '#46464F',
+        'outline-variant': '#292735',
+        'success': '#34D399',
+        'on-success': '#062E22',
+        'warning': '#FDBA4C',
+        'on-warning': '#281800',
+        'error': '#FF5449',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Manrope"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.04em', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.04em', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.04em', fontWeight: '800' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.03em', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.03em', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0em', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row pb-24" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-60 lg:shrink-0 bg-surface-container-low border-r border-outline-variant min-h-[1024px] sticky top-0 self-start" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-gutter-lg flex items-center gap-gutter-sm border-b border-outline-variant">
+        <div class="w-9 h-9 rounded-md bg-on-surface p-1 flex items-center justify-center shrink-0 overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAVnV9rwLgi70TMNQLoWTcgYgZ7iYmK--jkRgqSfzdOhFr6FADgqyGWy7hIxVDL_wooZ5xAVb2EZyYxrOQF4H4OjGvd4p52cUaEd2UZLFSRgdFdQqln_gdelP7FxNY_lQvjOCdv6rXrAqVetq7q8oE9byh_fbL8937HqPG1N1bs_SSIthT4AsNEO8gPbAoCVCds-ngQu4Yf-YjBkyFLiqw1wOvCax83mAKCbK7kWpa8mfNajzq_tri0GqY" alt="Auralis logo" class="w-full h-full object-contain">
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface tracking-tight">Auralis</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Sonic Social</span>
+        </div>
+      </div>
+      <nav aria-label="Primary navigation" class="flex-1 p-gutter-md flex flex-col gap-gutter-xs">
+        <a href="../home-dashboard/HomeDashboard.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg">home</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Home</span>
+        </a>
+        <a href="../social-music-feed/SocialMusicFeed.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg">auto_awesome</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Discover</span>
+        </a>
+        <a href="../soulmate-discovery/SoulmateDiscovery.html" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-title-lg">diversity_1</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Soulmates</span>
+          </span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container">12</span>
+        </a>
+        <a href="../music-explorer/MusicExplorer.html" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-surface-container-high text-on-surface border border-outline-variant">
+          <span class="material-symbols-outlined text-primary text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;">explore</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Explore Music</span>
+        </a>
+        <a href="../stories/Stories.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg">amp_stories</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Stories</span>
+        </a>
+        <a href="../messaging/Messaging.html" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-title-lg">chat_bubble</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Messages</span>
+          </span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container">3</span>
+        </a>
+        <div class="my-gutter-sm border-t border-outline-variant"></div>
+        <a href="../music-library/MusicLibrary.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg">library_music</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">My Library</span>
+        </a>
+        <a href="../music-library/MusicLibrary.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg">queue_music</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Playlists</span>
+        </a>
+        <a href="../notifications/Notifications.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg">notifications</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Notifications</span>
+        </a>
+        <a href="../user-profile/UserProfile.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg">person</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Profile</span>
+        </a>
+        <a href="../settings/Settings.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg">settings</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+        </a>
+      </nav>
+      <div class="p-gutter-md border-t border-outline-variant">
+        <div class="flex items-center gap-gutter-sm p-gutter-sm rounded-md bg-surface-container">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDR_G3qsqTZjrYnRHAjpfmCshaEWLlA2zuWo5unfMdjs2W_fXqdCiRto6ZK2_yBFi_t5Wkdc5lsHG5FVBXHb9kWcrTo7VFqpN3bRo-QC7ECivOU3VPRrEoG3k8UJqA1hOGf-9LuWwhQmg5MiM5m3a1brlA_-YrhIdyt8PacPPSLWhIN9z5maVpiYByrIcTZFupsYI7emP50LvYxKOYA3TNcsyhVR8IU9cixdl0SRYvu9RibRSsy" alt="Elena Vance" class="w-9 h-9 rounded-full object-cover shrink-0">
+          <div class="min-w-0 flex-1">
+            <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">Elena Vance</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">@elenasounds</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CENTER CONTENT -->
+    <main class="flex-1 min-w-0 px-page-margin py-gutter-lg flex flex-col gap-section">
+      <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+        <div>
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface">Music Explorer</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Editorial releases, genre spotlights, and emerging artists.</p>
+        </div>
+        <form role="search" onsubmit="event.preventDefault();" class="relative flex items-center w-full sm:w-80 bg-surface-container border border-outline-variant rounded-full px-gutter-md py-gutter-sm focus-within:border-primary">
+          <span class="material-symbols-outlined text-on-surface-variant mr-gutter-sm">search</span>
+          <input type="search" placeholder="Search artist, song, album, genre..." class="w-full bg-transparent border-0 p-0 text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0 focus:outline-none">
+        </form>
+      </header>
+
+      <!-- Editorial Album Spotlight -->
+      <section aria-label="Featured albums" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+        <article class="relative rounded-xl overflow-hidden border border-outline-variant min-h-72 flex items-end p-gutter-xl">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCxVmXZi57EXS03pRwxzH_-4fPidXgjHD_TiizrigdFJrUXhM2VU-xHDlfWklAwhSrq5QyF3k6p1K9RSbGTFeotVmv8h124zM86lLJWv4jwiA_Vws8THbbloJD6XbyRKUgjLUgM-j38UkgYDWGAP_58Mnj7QIeEFu0scfKV1XpyozP_hlJ4zhdtHyTOXJvyr25_QSKoSsdrNeFVxnEywG7o2cU2L4hDFtn6tR6_oioyqrc80STfKXZg" alt="Midnight Frequencies" class="absolute inset-0 w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/75 to-transparent"></div>
+          <div class="relative z-10 flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-secondary uppercase">Spatial Audio · New Album</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Midnight Frequencies</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Velvet Echoes · 11 tracks · Electronic Indie</p>
+          </div>
+        </article>
+        <article class="relative rounded-xl overflow-hidden border border-outline-variant min-h-72 flex items-end p-gutter-xl">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrChXORyTzB_OxBl0QbIKnlC-pbajIsdZJpTbNE74n1fyRBPvmTcGryUA-TXUUsjZNYrx_QO8B-FtkmoKsSBatNKkvKoox3EnZpeSo3zwN186T8-MHr3oXSV61U6NNZ6PTsTO1OVPHeBJcEivntsIZ_-3urVpOiOKweWuQjaLQrODGbmoo28xtTUx8EsKBs7e-suLOfrfZC1FE9We6rXE4SQS-I7sCNVbdb9YVGF53OCQ9-bpw" alt="Rain on Shibuya" class="absolute inset-0 w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/75 to-transparent"></div>
+          <div class="relative z-10 flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container uppercase">Editorial Pick · Live LP</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Rain on Shibuya (Live)</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Arctic Monkeys · 14 tracks · Alternative Rock</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Genre Exploration -->
+      <section aria-label="Genres" class="flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Browse by Genre</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-gutter-md">
+          <button type="button" class="p-gutter-lg rounded-lg bg-primary-container text-on-primary-container text-left hover:opacity-90 transition-opacity"><span data-design-text-token="title-md" class="font-headline text-title-md">Indie Rock</span></button>
+          <button type="button" class="p-gutter-lg rounded-lg bg-secondary-container text-on-secondary-container text-left hover:opacity-90 transition-opacity"><span data-design-text-token="title-md" class="font-headline text-title-md">Neo-Soul</span></button>
+          <button type="button" class="p-gutter-lg rounded-lg bg-surface-container border border-outline-variant text-on-surface text-left hover:border-primary transition-colors"><span data-design-text-token="title-md" class="font-headline text-title-md">Shoegaze</span></button>
+          <button type="button" class="p-gutter-lg rounded-lg bg-surface-container border border-outline-variant text-on-surface text-left hover:border-primary transition-colors"><span data-design-text-token="title-md" class="font-headline text-title-md">City Pop</span></button>
+          <button type="button" class="p-gutter-lg rounded-lg bg-surface-container border border-outline-variant text-on-surface text-left hover:border-primary transition-colors"><span data-design-text-token="title-md" class="font-headline text-title-md">Electronic</span></button>
+          <button type="button" class="p-gutter-lg rounded-lg bg-surface-container border border-outline-variant text-on-surface text-left hover:border-primary transition-colors"><span data-design-text-token="title-md" class="font-headline text-title-md">Jazz Fusion</span></button>
+        </div>
+      </section>
+
+      <!-- Trending Tracks & Popular Artists -->
+      <section class="grid grid-cols-1 xl:grid-cols-2 gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Trending Tracks</h2>
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex items-center gap-gutter-md">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary-container w-5">01</span>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDGw_1Ze_JeCtdw5Ia_je9m6o2TOKwIAYNudUciweqbzYAuGdkMiH2ysKEAbGlOIAXGSRszUREaSaR47Ft0SYWXqOnKNcDwhqghODfnfcHQTtpNLlB_tuOWWkcFJBR2N7IXoRZCAezSvd6sQzSUHdAD0uFUnR5oyYOUHW5YZuHeDVVpBGrJcJCux8LKuzCYFdw7T8pM70uMvVvxpJqMbNR2hgfD1MCXW9dWxKmCBNszWQVoQls" alt="Velvet Horizon" class="w-12 h-12 rounded-sm object-cover shrink-0">
+              <div class="min-w-0 flex-1">
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Velvet Horizon</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">Kali Uchis</p>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-on-surface-variant">4:15</span>
+            </div>
+            <div class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex items-center gap-gutter-md">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary w-5">02</span>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDJyIeOvXJPTLbbz3lfHQSRZwoP6am6z6sSsz6thydfivHyDk6kjcGMV1R2TC4vQeNkpfOBIjPnGBwdfmyDqaBQR02u-gR_21B3lX6NQjJAPSIuUj0MDeix1Xi7G6cCDA-RzFZFEQcdRi5eHSOxVRewtL0hnjqcy_vsUj1d0zln0nH-EMoIDFmrQAUUybmDItNlQXkapeh1SRTyNbytBv-rGRGHfZJMnRnpSufQNTXZfloNsw" alt="Glass Botanica" class="w-12 h-12 rounded-sm object-cover shrink-0">
+              <div class="min-w-0 flex-1">
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Glass Botanica</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">Beach House</p>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-on-surface-variant">3:18</span>
+            </div>
+            <div class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex items-center gap-gutter-md">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant w-5">03</span>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCxVmXZi57EXS03pRwxzH_-4fPidXgjHD_TiizrigdFJrUXhM2VU-xHDlfWklAwhSrq5QyF3k6p1K9RSbGTFeotVmv8h124zM86lLJWv4jwiA_Vws8THbbloJD6XbyRKUgjLUgM-j38UkgYDWGAP_58Mnj7QIeEFu0scfKV1XpyozP_hlJ4zhdtHyTOXJvyr25_QSKoSsdrNeFVxnEywG7o2cU2L4hDFtn6tR6_oioyqrc80STfKXZg" alt="Lunar Drift" class="w-12 h-12 rounded-sm object-cover shrink-0">
+              <div class="min-w-0 flex-1">
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Lunar Drift</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">Velvet Echoes</p>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-on-surface-variant">3:42</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Popular Artists</h2>
+          <div class="grid grid-cols-3 gap-gutter-md">
+            <div class="bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col items-center text-center gap-gutter-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCEq2u84pmcG5DHtkESP2k8-MwoUs-Buz_FWqCpp9s_In0TvgGMicM4E0BQXAmW0Kl5Jkgm0pDiTsgroqGC4bHtRlKN36LaWyVM58xdp4WwFxsoSn7SNmQFkMCPDJg-ixsfBwwQgW5QAF83IYHolPv0ug6jcNM6UKuGzD6AbUFbwboPB1__45ljcMCi1qsvtLI4u0BKmqT8RTv_SFgrYgPzO9Akc6z-aNNR0hl9kiG5_6ZYVRg" alt="Velvet Echoes" class="w-20 h-20 rounded-full object-cover">
+              <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate w-full">Velvet Echoes</p>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">1.4M listeners</span>
+            </div>
+            <div class="bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col items-center text-center gap-gutter-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCBnw2IbMyXBnDFZnYHI8dpPcH1s8SdHabereAgNP-sJQ9bszn9koEz6N2H-rA4b4GeaBLLxTkBOXGyc2hkR8UyAxUQIc3DkMHYfOQ97M0FWpw1FTwICGY915kb35xkKjQt8bPXVg_zBsQow4oxgHccA9aeCqqMw0yopVVDITU5748ELdirrXKtpX0MGEMQ62EIvNRN9qqH9qy-SA56TXzmIzafEItd0GMyGkCqiIy7yzJLKwWJ7g" alt="Khruangbin" class="w-20 h-20 rounded-full object-cover">
+              <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate w-full">Khruangbin</p>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">4.8M listeners</span>
+            </div>
+            <div class="bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col items-center text-center gap-gutter-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAIOn9PToJDkKK4v0PIsI9f-ZYpF7DWI3ku7jhixuvfJiZprCiMIMf6db1b6qi7jBKE3_KCfDwnz4qIJd_XJiOZtEEZGOCNS1N-V6Ui00BQAfa1ODdlybNFm75VrGpFclpBLRZ7dvJkTdbf-axhYkxjYiIsYNIT1Lx0ktOI8fYjQcBRLKBzfjgHc8NdQz9Xd6BsQHTRlkpfNIhuICafKPZ32cTWfvYgfHJyF_gUmn3wVWJM5zk2" alt="Clairo" class="w-20 h-20 rounded-full object-cover">
+              <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate w-full">Clairo</p>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">9.2M listeners</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- BOTTOM PLAYER -->
+  <footer class="fixed bottom-0 inset-x-0 z-40 bg-surface-container-low border-t border-outline-variant px-gutter-lg py-gutter-sm">
+    <div class="max-w-screen-2xl mx-auto flex items-center justify-between gap-gutter-lg">
+      <div class="flex items-center gap-gutter-md w-64 min-w-0">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCxVmXZi57EXS03pRwxzH_-4fPidXgjHD_TiizrigdFJrUXhM2VU-xHDlfWklAwhSrq5QyF3k6p1K9RSbGTFeotVmv8h124zM86lLJWv4jwiA_Vws8THbbloJD6XbyRKUgjLUgM-j38UkgYDWGAP_58Mnj7QIeEFu0scfKV1XpyozP_hlJ4zhdtHyTOXJvyr25_QSKoSsdrNeFVxnEywG7o2cU2L4hDFtn6tR6_oioyqrc80STfKXZg" alt="Lunar Drift" class="w-12 h-12 rounded-sm object-cover shrink-0">
+        <div class="min-w-0">
+          <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Lunar Drift</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">Velvet Echoes</p>
+        </div>
+      </div>
+      <div class="flex-1 max-w-xl flex flex-col items-center gap-gutter-xs">
+        <div class="flex items-center gap-gutter-md">
+          <button type="button" aria-label="Previous" class="text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-headline-md">skip_previous</span></button>
+          <button type="button" aria-label="Play" class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span></button>
+          <button type="button" aria-label="Next" class="text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-headline-md">skip_next</span></button>
+        </div>
+        <div class="w-full flex items-center gap-gutter-sm">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-on-surface-variant w-10 text-right">1:14</span>
+          <input type="range" min="0" max="222" value="74" aria-label="Progress" class="w-full h-1 bg-surface-container-high rounded-full accent-primary">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-on-surface-variant w-10">3:42</span>
+        </div>
+      </div>
+      <div class="hidden md:flex items-center justify-end gap-gutter-md w-64">
+        <span class="material-symbols-outlined text-title-md text-on-surface-variant">volume_up</span>
+        <input type="range" min="0" max="100" value="78" aria-label="Volume" class="w-28 h-1 bg-surface-container-high rounded-full accent-primary">
+      </div>
+    </div>
+  </footer>
+
+
+</body></html>
