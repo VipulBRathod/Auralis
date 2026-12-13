@@ -9,7 +9,7 @@
 All phases start as **Not started** until verified in the repository.
 
 ## Phase 0 — Repository and project foundation
-**Status:** Not started
+**Status:** Complete
 
 Tasks:
 - Create client and server applications.

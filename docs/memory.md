@@ -32,28 +32,31 @@ These are planned choices, not verified installed dependencies.
 ## 4. Repository and implementation status
 
 ### Repository access
-- No project repository or source-code tree was supplied or inspected when this document set was prepared.
-- No existing application files have been verified.
-- No code has been changed by this documentation package.
+- The application workspace is in `project/`.
+- The prior workspace contained only an empty `project/server.py`; that placeholder has been removed.
+- Phase 0 scaffolding now includes a React/Vite client and Express/Mongoose server.
 
 ### Working files
-- **Verified working application files:** None verified yet.
-- **Current implementation phase:** Not started / repository inspection required.
-- **Current active file:** None established.
+- **Client:** `project/client/` — React, Vite, Tailwind CSS and React Router scaffold.
+- **Server:** `project/server/` — Express app, MongoDB connection setup and health endpoint.
+- **Environment:** `project/.env.example` documents local settings; ignored `project/.env` points to the local MongoDB database.
+- **Database:** MongoDB Community Server 9.0.9 is installed and running as a Windows service; Mongoose connects to `auralis`.
+- **Current implementation phase:** Phase 0 complete; proceed to Phase 1 when requested.
 
 ### Feature status
 | Feature | Status | Evidence |
 |---|---|---|
-| Authentication | Not started | No repository inspected |
-| User profiles | Not started | No repository inspected |
-| Music taste profiles | Not started | No repository inspected |
-| Soulmate matching | Not started | No repository inspected |
-| Friend requests | Not started | No repository inspected |
-| Friends list | Not started | No repository inspected |
-| Messaging | Not started | No repository inspected |
-| Music stories | Not started | No repository inspected |
-| Notifications | Not started | No repository inspected |
-| Deployment | Not started | No repository inspected |
+| Phase 0 application foundation | Complete | Client and API return HTTP 200; API confirms MongoDB connection; checks pass |
+| Authentication | Not started | Reserved for Phase 1; authentication UI is not part of Phase 0 |
+| User profiles | Not started | Phase 1 |
+| Music taste profiles | Not started | Phase 2 |
+| Soulmate matching | Not started | Phase 3 |
+| Friend requests | Not started | Phase 4 |
+| Friends list | Not started | Phase 4 |
+| Messaging | Not started | Phase 5 |
+| Music stories | Not started | Phase 6 |
+| Notifications | Not started | Phase 7 |
+| Deployment | Not started | Phase 8 |
 
 ## 5. Current documentation package
 - `project-requirements.md` — product scope, target users and features.
@@ -64,14 +67,21 @@ These are planned choices, not verified installed dependencies.
 - `memory.md` — verified project handoff and status.
 
 ## 6. Next action
-1. Open the actual project repository.
-2. Inspect existing files, package manifests, scripts and current git status.
-3. Preserve working code and map it to the architecture.
-4. Update this memory file with the real file paths, installed versions, working features, tests run and current active phase.
-5. Begin Phase 0 or the next incomplete phase; do not overwrite existing work without review.
+1. Begin Phase 1 when requested, preserving the selected technology stack and using the supplied design references.
+2. Keep authentication implementation out of Phase 0; no authentication UI or feature was added in this phase.
 
 ## 7. Update log
 ### Documentation baseline
 - Created the initial product and engineering documentation package.
 - No application implementation or tests were performed.
 - Repository integration remains pending.
+
+### Phase 0 foundation started
+- Added a Vite/React/Tailwind client, application shell and client-side routes under `project/client/`.
+- Added an Express/Mongoose server, `/api/health`, environment example, lint/test/format scripts and database readiness reporting under `project/server/`.
+- No authentication UI or authentication feature has been implemented.
+- Verified `npm test` (3 tests), `npm run lint`, `npm run format:check`, `npm run build`, and `npm audit` (0 vulnerabilities) from `project/`.
+- Installed MongoDB Community Server 9.0.9 and verified its Windows service is running.
+- Created ignored `project/.env` from `.env.example` with the local development URI.
+- Started client and server locally; the client returned HTTP 200 and `/api/health` returned `{"status":"ok","database":"connected"}`.
+- Phase 0 acceptance criteria are verified; Phase 0 is complete.
