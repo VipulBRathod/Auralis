@@ -1,7 +1,15 @@
-node_modules/
-client/dist/
-coverage/
-.env
-.env.*
-!.env.example
+# Dependencies
+**/node_modules/
+
+# Build files
+**/dist/
+**/build/
+
+# Environment files
+**/.env
+**/.env.*
+!**/.env.example
+
+# Logs
+*.log
 npm-debug.log*

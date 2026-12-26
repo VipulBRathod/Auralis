@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1600" role="img" aria-labelledby="title description">
+  <title id="title">Auralis original music studio artwork</title>
+  <description id="description">An original abstract music studio scene with a vinyl record, speaker cones, and violet-pink light.</description>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B0B0F"/>
+      <stop offset=".48" stop-color="#24133A"/>
+      <stop offset="1" stop-color="#4D007A"/>
+    </linearGradient>
+    <radialGradient id="light" cx=".72" cy=".28" r=".72">
+      <stop offset="0" stop-color="#FF4F91" stop-opacity=".95"/>
+      <stop offset=".34" stop-color="#B64CFF" stop-opacity=".72"/>
+      <stop offset=".75" stop-color="#4D007A" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#0B0B0F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="floor" x1=".2" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#15151D"/>
+      <stop offset="1" stop-color="#0B0B0F"/>
+    </linearGradient>
+    <linearGradient id="vinyl" x1=".15" y1=".1" x2=".85" y2=".9">
+      <stop offset="0" stop-color="#3E3350"/>
+      <stop offset=".36" stop-color="#15151D"/>
+      <stop offset=".72" stop-color="#0B0B0F"/>
+      <stop offset="1" stop-color="#2B2140"/>
+    </linearGradient>
+    <filter id="blur">
+      <feGaussianBlur stdDeviation="40"/>
+    </filter>
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="24" stdDeviation="28" flood-color="#000" flood-opacity=".55"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="1600" fill="url(#background)"/>
+  <rect width="1200" height="1600" fill="url(#light)"/>
+
+  <g opacity=".28" filter="url(#blur)">
+    <circle cx="955" cy="280" r="210" fill="#FF4F91"/>
+    <circle cx="180" cy="510" r="280" fill="#B64CFF"/>
+  </g>
+
+  <path d="M0 1010 C200 920 350 970 530 895 C705 820 930 880 1200 760 V1600 H0 Z" fill="url(#floor)" opacity=".96"/>
+  <path d="M0 1130 C250 1040 460 1110 690 1000 C870 915 1030 950 1200 895" fill="none" stroke="#B64CFF" stroke-width="2" opacity=".22"/>
+  <path d="M0 1260 C270 1165 455 1225 680 1120 C875 1035 1020 1070 1200 1030" fill="none" stroke="#FF4F91" stroke-width="2" opacity=".18"/>
+
+  <g filter="url(#shadow)">
+    <rect x="160" y="790" width="880" height="470" rx="34" fill="#15151D" stroke="#46464F" stroke-width="3"/>
+    <rect x="205" y="835" width="790" height="380" rx="22" fill="#0B0B0F" stroke="#292735" stroke-width="2"/>
+    <rect x="250" y="875" width="285" height="300" rx="18" fill="#232230"/>
+    <rect x="665" y="875" width="285" height="300" rx="18" fill="#232230"/>
+
+    <g transform="translate(392 1025)">
+      <circle r="135" fill="#0B0B0F" stroke="#46464F" stroke-width="5"/>
+      <circle r="112" fill="#15151D" stroke="#292735" stroke-width="3"/>
+      <circle r="82" fill="#232230"/>
+      <circle r="52" fill="#B64CFF"/>
+      <circle r="14" fill="#0B0B0F"/>
+      <circle r="7" fill="#F4F0FA"/>
+    </g>
+
+    <g transform="translate(807 1025)">
+      <circle r="135" fill="#0B0B0F" stroke="#46464F" stroke-width="5"/>
+      <circle r="112" fill="#15151D" stroke="#292735" stroke-width="3"/>
+      <circle r="82" fill="#232230"/>
+      <circle r="52" fill="#FF4F91"/>
+      <circle r="14" fill="#0B0B0F"/>
+      <circle r="7" fill="#F4F0FA"/>
+    </g>
+  </g>
+
+  <g transform="translate(600 660)" filter="url(#shadow)">
+    <circle r="318" fill="#0B0B0F" stroke="#46464F" stroke-width="7"/>
+    <circle r="292" fill="url(#vinyl)" stroke="#292735" stroke-width="4"/>
+    <g fill="none" stroke="#9693A2" stroke-width="2" opacity=".22">
+      <circle r="246"/>
+      <circle r="218"/>
+      <circle r="190"/>
+      <circle r="162"/>
+      <circle r="134"/>
+    </g>
+    <circle r="103" fill="#B64CFF"/>
+    <circle r="72" fill="#FF4F91"/>
+    <circle r="22" fill="#0B0B0F"/>
+    <circle r="8" fill="#F4F0FA"/>
+  </g>
+
+  <g opacity=".64" fill="none" stroke-linecap="round">
+    <path d="M75 370 C210 315 295 420 430 345 C565 270 645 375 785 310 C920 248 1040 310 1140 265" stroke="#B64CFF" stroke-width="8"/>
+    <path d="M45 430 C195 375 290 480 435 405 C575 333 675 435 805 370 C940 307 1050 370 1160 325" stroke="#FF4F91" stroke-width="5"/>
+  </g>
+
+  <g opacity=".18" fill="#F4F0FA">
+    <circle cx="111" cy="180" r="4"/>
+    <circle cx="172" cy="210" r="3"/>
+    <circle cx="1068" cy="548" r="5"/>
+    <circle cx="1025" cy="592" r="3"/>
+    <circle cx="91" cy="742" r="5"/>
+  </g>
+</svg>
